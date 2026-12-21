@@ -202,6 +202,10 @@ struct GrantSettings: Codable, Equatable {
 struct CredentialPreview: NSViewRepresentable {
   var settings: GrantSettings
   @ObservedObject var store: PreviewStore
+  final class Coordinator {
+    var applied: GrantSettings?
+  }
+  func makeCoordinator() -> Coordinator { Coordinator() }
   func makeNSView(context: Context) -> GRGrantView {
     let view = GRGrantView(frame: .zero)
     view.appearanceChangeRequested = { [weak store = store] key, value in
@@ -216,9 +220,13 @@ struct CredentialPreview: NSViewRepresentable {
     return view
   }
   func updateNSView(_ view: GRGrantView, context: Context) {
+    guard context.coordinator.applied != settings else { return }
     view.showsActions = true
     view.credentialsOnly = true
-    if !view.apply(settings: settings.dictionary, preview: true) {
+    if view.apply(settings: settings.dictionary, preview: true) {
+      context.coordinator.applied = settings
+    } else {
+      context.coordinator.applied = nil
       view.showError(
         (GRGrantView.strings(language: settings.language)?["styleError"] as? String)
           ?? "Grant style could not be loaded.")

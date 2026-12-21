@@ -31,7 +31,7 @@ const hash = async (b: Uint8Array) =>
 // The running helper itself must match the staged regular file; like any local
 // tool, its code and the embedded anchor must be reviewed before trusting it.
 const reviewHash =
-  "8a15c4ea73ff7f24aaff6247f0ff2ab0edf7e72984619d4bf3990cca5404067a";
+  "26ef3bacfb517a8c54ac53a3e095129400002c5746c93fcb9869b5c26991f933";
 const sidecarPath = "scripts/source-review-hashes.json";
 const helperPath = "scripts/public_prepare.ts";
 const indexText = decode(await git("ls-files", "--stage", "-z"));

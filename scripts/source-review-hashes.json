@@ -277,7 +277,7 @@
   },
   "Sources/App/main.swift": {
     "mode": "100644",
-    "sha256": "b3088a960479630b94ff4172835328e94e959614bedc460448d5f0dadfcf4895"
+    "sha256": "d1973a3360200f893f8f83bd3536c308877402cde75f36584fd6de8b69dd984f"
   },
   "Sources/Plugin/GrantPlugin.m": {
     "mode": "100644",
