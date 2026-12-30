@@ -1,0 +1,17 @@
+id = "grant"
+name = "M-Grant"
+kind = "mac"
+status = "active"
+managed = true
+exempt = false
+autostart = false
+data_paths = ["~/Library/Application Support/Grant", "@project/Local"]
+config_paths = ["/Library/Application Support/Grant/Preferences/settings.json", "~/Library/Preferences/com.alex.Grant.Preview.plist"]
+git_policy = "private"
+app_bundle = "~/Applications/Grant.app"
+bundle_id = "com.alex.Grant.Preview"
+tcc_permissions = []
+paths = "portable"
+
+[backup]
+"policy" = "preserve in place"
